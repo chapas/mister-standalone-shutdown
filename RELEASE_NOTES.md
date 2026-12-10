@@ -1,4 +1,6 @@
-# v0.1.0 — Unofficial standalone MiSTer shutdown
+# v0.1.1 — Unofficial standalone MiSTer shutdown
+
+Fixes the installer check to inspect the boot `main=` setting only in `[MiSTer]`, so legitimate per-core `main=` overrides do not prevent installation. The v0.1.0 installer was too strict; use this release instead. The ARM binary and shutdown script are unchanged.
 
 **Preview: built and tested in isolated installer fixtures, not yet tested on live stock-Main hardware.** Adds **Shutdown** to the official stock MiSTer Main **System Settings** menu. Confirmation defaults to **No**. On Yes, the supplied script syncs twice, waits seven seconds with a single animated Please wait indicator, publishes the final DATA SYNCED / Safe to remove power message, then requests Linux poweroff. No external menu or service is required. The DE10-Nano does not disconnect its own power.
 

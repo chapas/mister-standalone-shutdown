@@ -8,9 +8,9 @@ DEST=$(cd "$DEST" && pwd -P)
 MAIN="$DEST/MiSTer"; SCRIPT="$DEST/Scripts/4_Shutdown.sh"; INI="$DEST/MiSTer.ini"
 [ -f "$INI" ] && [ ! -L "$INI" ] && [ -f "$MAIN" ] && [ ! -L "$MAIN" ] && [ ! -L "$SCRIPT" ] || exit 2
 [ "$(readlink -f "$MAIN")" = "$MAIN" ] || exit 2
-# Stock config uses [MiSTer], not [Main]. Check every active main= setting,
-# even if an installation placed it in another section.
-awk 'BEGIN{bad=0;n=0} {l=$0;sub(/\r$/, "", l);sub(/[;#].*$/, "", l);if(l~/^[[:space:]]*main[[:space:]]*=/){n++;sub(/^[[:space:]]*main[[:space:]]*=[[:space:]]*/,"",l);gsub(/[[:space:]]/,"",l);if(l!="MiSTer")bad=1}} END{exit bad||n>1}' "$INI" || { echo 'Custom or ambiguous Main selection refused' >&2; exit 2; }
+# Only [MiSTer] selects the boot Main. Other sections may legitimately
+# declare per-core main= settings, which must not block installation.
+awk 'BEGIN{s="";bad=0;n=0} {l=$0;sub(/\r$/, "", l);if(l~/^[[:space:]]*\[/){s=l;sub(/^[[:space:]]*\[/,"",s);sub(/\].*$/,"",s);next}sub(/[;#].*$/, "", l);if(s=="MiSTer"&&l~/^[[:space:]]*main[[:space:]]*=/){n++;sub(/^[[:space:]]*main[[:space:]]*=[[:space:]]*/,"",l);gsub(/[[:space:]]/,"",l);if(l!="MiSTer")bad=1}} END{exit bad||n>1}' "$INI" || { echo 'Custom or ambiguous [MiSTer] Main selection refused' >&2; exit 2; }
 SOURCE="$PKG/payload/MiSTer"
 EXPECTED=ad2bcc84f3dd4fd7f543db69513a8c41f1a7300612e6bdf157fd7ab61278f4d0
 (cd "$PKG" && sha256sum -c SHA256SUMS) || exit 2
