@@ -1,0 +1,2 @@
+#!/bin/sh
+if [ "$1" = "+%y%m%d" ]; then printf "261209\n"; else exec /usr/bin/date "$@"; fi

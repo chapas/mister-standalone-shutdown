@@ -1,0 +1,7 @@
+/source/bin/
+/build-verify.log
+/build-epoch-verify.log
+/build-pinned-verify.log
+/commit-verify.log
+/mister-standalone-corresponding-source.tar.gz
+/*.zip
