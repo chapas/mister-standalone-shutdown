@@ -1,6 +1,6 @@
 # Standalone MiSTer shutdown menu (unofficial)
 
-**A standalone modification of stock [MiSTer-devel/Main_MiSTer](https://github.com/MiSTer-devel/Main_MiSTer), not an official release.** It does not need any third-party menu or service. It adds **System Settings → Shutdown** with a default-**No** confirmation. Yes launches the bundled script, keeps an animated **Please wait** message through two syncs, an additional seven seconds and a final sync, then displays **DATA SYNCED — Safe to remove power now** and requests Linux poweroff. DE10-Nano hardware cannot cut its own power; a stopped animation alone is not proof of completion. Installation does not shut down or restart your device. **The stock edition has passed build and isolated installer tests, but has not yet been exercised on live stock-Main hardware; treat this as a preview.**
+**A standalone modification of stock [MiSTer-devel/Main_MiSTer](https://github.com/MiSTer-devel/Main_MiSTer), not an official release.** It does not need any third-party menu or service. It adds **System Settings → Shutdown** with a default-**No** confirmation. Yes launches the bundled script, keeps an animated **Please wait** message through two syncs, an additional ten seconds and a final sync, then displays **DATA SYNCED — Safe to remove power now** and requests Linux poweroff. DE10-Nano hardware cannot cut its own power; a stopped animation alone is not proof of completion. Installation does not shut down or restart your device. **One user verified the stock edition's No and Yes paths on a live MiSTer; the new ten-second interval has not yet been observed on-device. Treat this as a preview.**
 
 ## Compatibility
 
@@ -8,7 +8,7 @@ For standard MiSTer ARM Linux using the stock `/media/fat/MiSTer` Main and no cu
 
 ## Install
 
-1. Download `mister-standalone-shutdown-v0.1.1.zip` from [Releases](https://github.com/chapas/mister-standalone-shutdown/releases). Optionally download the corresponding source archive and `RELEASE_SHA256SUMS` and verify both archives with `sha256sum -c RELEASE_SHA256SUMS` on a computer.
+1. Download `mister-standalone-shutdown-v0.1.2.zip` from [Releases](https://github.com/chapas/mister-standalone-shutdown/releases). Optionally download the corresponding source archive and `RELEASE_SHA256SUMS` and verify both archives with `sha256sum -c RELEASE_SHA256SUMS` on a computer.
 2. Extract the ZIP and copy its `mister-standalone-shutdown` folder to the MiSTer SD card (for example via its SD-card SMB share or a card reader).
 3. On the MiSTer local console or SSH shell, run `sh /media/fat/mister-standalone-shutdown/install.sh`. If it refuses an unknown Main hash, stop and review the reported version first; only if you accept replacing that version run `MISTER_ALLOW_UNKNOWN_MAIN=yes sh /media/fat/mister-standalone-shutdown/install.sh`.
 4. Record the **exact backup paths** printed by the installer. Use MiSTer's normal **Reboot** menu item to load the new Main. Do not select Shutdown merely to test the menu: Yes really initiates shutdown. No, Back, Left and Menu cancel at confirmation.
