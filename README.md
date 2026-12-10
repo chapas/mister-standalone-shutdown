@@ -1,6 +1,6 @@
 # Standalone MiSTer shutdown menu (unofficial)
 
-**A standalone modification of stock [MiSTer-devel/Main_MiSTer](https://github.com/MiSTer-devel/Main_MiSTer), not an official release.** It does not need any third-party menu or service. It adds **System Settings → Shutdown** with a default-**No** confirmation. Yes launches the bundled script, keeps an animated **Please wait** message through two syncs, an additional seven seconds and a final sync, then displays **DATA SYNCED — Safe to remove power now** and requests Linux poweroff. DE10-Nano hardware cannot cut its own power; a stopped animation alone is not proof of completion. Installation does not shut down or restart your device.
+**A standalone modification of stock [MiSTer-devel/Main_MiSTer](https://github.com/MiSTer-devel/Main_MiSTer), not an official release.** It does not need any third-party menu or service. It adds **System Settings → Shutdown** with a default-**No** confirmation. Yes launches the bundled script, keeps an animated **Please wait** message through two syncs, an additional seven seconds and a final sync, then displays **DATA SYNCED — Safe to remove power now** and requests Linux poweroff. DE10-Nano hardware cannot cut its own power; a stopped animation alone is not proof of completion. Installation does not shut down or restart your device. **The stock edition has passed build and isolated installer tests, but has not yet been exercised on live stock-Main hardware; treat this as a preview.**
 
 ## Compatibility
 
